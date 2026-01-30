@@ -1,0 +1,705 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\pages\\chat.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\pages\\chat.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\pages\\find.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\pages\\find.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\signalr\\userhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\signalr\\userhubclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\signalr\\userhubclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2440BE3-848E-41AE-8335-9C9A378FB68B}|UsapV2.Domain\\UsapV2.Domain.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.domain\\dto\\searchinguserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2440BE3-848E-41AE-8335-9C9A378FB68B}|UsapV2.Domain\\UsapV2.Domain.csproj|solutionrelative:usapv2.domain\\dto\\searchinguserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\wwwroot\\js\\chat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\signalr\\hubbaseclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\signalr\\hubbaseclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\pages\\test.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\pages\\test.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\services\\anonymousidentityservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\services\\anonymousidentityservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1D7B439-4188-5370-6E55-EE559951CCB2}|..\\Usap\\Usap.Api\\UsapV2.Api.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1D7B439-4188-5370-6E55-EE559951CCB2}|..\\Usap\\Usap.Api\\UsapV2.Api.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1D7B439-4188-5370-6E55-EE559951CCB2}|..\\Usap\\Usap.Api\\UsapV2.Api.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\usapv2.client.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\usapv2.client.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\usapv2.shared.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2440BE3-848E-41AE-8335-9C9A378FB68B}|UsapV2.Domain\\UsapV2.Domain.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.domain\\dto\\queuingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2440BE3-848E-41AE-8335-9C9A378FB68B}|UsapV2.Domain\\UsapV2.Domain.csproj|solutionrelative:usapv2.domain\\dto\\queuingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\respository\\respository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F4EE8AE-6260-2626-DB3C-9F18C8BE840F}|..\\SSR\\SSR\\SSR.csproj|c:\\users\\clint villanueva\\source\\repos\\ssr\\ssr\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F4EE8AE-6260-2626-DB3C-9F18C8BE840F}|..\\SSR\\SSR\\SSR.csproj|c:\\users\\clint villanueva\\source\\repos\\ssr\\ssr\\ssr.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1D7B439-4188-5370-6E55-EE559951CCB2}|..\\Usap\\Usap.Api\\UsapV2.Api.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.api\\usapv2.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F4EE8AE-6260-2626-DB3C-9F18C8BE840F}|..\\SSR\\SSR\\SSR.csproj|c:\\users\\clint villanueva\\source\\repos\\ssr\\ssr\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F4EE8AE-6260-2626-DB3C-9F18C8BE840F}|..\\SSR\\SSR\\SSR.csproj|c:\\users\\clint villanueva\\source\\repos\\ssr\\ssr\\components\\pages\\test.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F4EE8AE-6260-2626-DB3C-9F18C8BE840F}|..\\SSR\\SSR\\SSR.csproj|c:\\users\\clint villanueva\\source\\repos\\ssr\\ssr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|c:\\users\\clint villanueva\\source\\repos\\usapv2\\usapv2.client\\wwwroot\\css\\site.min.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{284837B7-C815-4F82-BDA0-65DD0609C1D5}|UsapV2.Client\\UsapV2.Client.csproj|solutionrelative:usapv2.client\\wwwroot\\css\\site.min.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7AA6A22-C8C7-3AF4-1008-32EBB4E12655}|..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj|c:\\users\\clint villanueva\\source\\repos\\usap\\usap.shared\\migrations\\20260130055420_initial_usapv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 540,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Find.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Find.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Pages\\Find.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Find.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Pages\\Find.razor",
+              "ViewState": "AgIAAPUBAAAAAAAAAAAYwP4BAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:46:43.844Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserHub.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\SignalR\\UserHub.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\SignalR\\UserHub.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\SignalR\\UserHub.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\SignalR\\UserHub.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAwwFwAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:54:58.35Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\App.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\App.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\App.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T06:57:55.106Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HubBaseClient.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\SignalR\\HubBaseClient.cs",
+              "RelativeDocumentMoniker": "UsapV2.Client\\SignalR\\HubBaseClient.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\SignalR\\HubBaseClient.cs",
+              "RelativeToolTip": "UsapV2.Client\\SignalR\\HubBaseClient.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T12:54:37.537Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Program.cs",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Program.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Program.cs",
+              "RelativeToolTip": "UsapV2.Client\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:36:39.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Chat.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Chat.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Pages\\Chat.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Chat.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Pages\\Chat.razor",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAEYAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T15:42:12.682Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:42:09.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SearchingUserDto.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Domain\\DTO\\SearchingUserDto.cs",
+              "RelativeDocumentMoniker": "UsapV2.Domain\\DTO\\SearchingUserDto.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Domain\\DTO\\SearchingUserDto.cs",
+              "RelativeToolTip": "UsapV2.Domain\\DTO\\SearchingUserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T11:35:36.331Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserHubClient.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\SignalR\\UserHubClient.cs",
+              "RelativeDocumentMoniker": "UsapV2.Client\\SignalR\\UserHubClient.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\SignalR\\UserHubClient.cs",
+              "RelativeToolTip": "UsapV2.Client\\SignalR\\UserHubClient.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAswEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T12:54:36.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "chat.js",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\js\\chat.js",
+              "RelativeDocumentMoniker": "UsapV2.Client\\wwwroot\\js\\chat.js",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\js\\chat.js",
+              "RelativeToolTip": "UsapV2.Client\\wwwroot\\js\\chat.js",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAABcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-30T15:49:46.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Routes.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Routes.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Routes.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Routes.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Routes.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T06:12:31.266Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:46:03.316Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\_Imports.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\_Imports.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:47:34.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Test.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Test.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Pages\\Test.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Pages\\Test.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Pages\\Test.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:56:27.6Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AnonymousIdentityService.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Services\\AnonymousIdentityService.cs",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Services\\AnonymousIdentityService.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Services\\AnonymousIdentityService.cs",
+              "RelativeToolTip": "UsapV2.Client\\Services\\AnonymousIdentityService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:34:04.381Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\Program.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\Program.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Api\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T08:06:17.007Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Api\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\Properties\\launchSettings.json",
+              "RelativeToolTip": "..\\Usap\\Usap.Api\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T13:30:04.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Api\\appsettings.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\appsettings.json",
+              "RelativeToolTip": "..\\Usap\\Usap.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T05:38:26.091Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "UsapV2.Client.csproj",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\UsapV2.Client.csproj",
+              "RelativeDocumentMoniker": "UsapV2.Client\\UsapV2.Client.csproj",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\UsapV2.Client.csproj",
+              "RelativeToolTip": "UsapV2.Client\\UsapV2.Client.csproj",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwBYAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-30T12:25:44.224Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "UsapV2.Shared.csproj",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\UsapV2.Shared.csproj",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\UsapV2.Shared.csproj",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\UsapV2.Shared.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-30T06:51:03.331Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\appsettings.json",
+              "RelativeDocumentMoniker": "UsapV2.Client\\appsettings.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\appsettings.json",
+              "RelativeToolTip": "UsapV2.Client\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T05:38:43.861Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "QueuingDto.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Domain\\DTO\\QueuingDto.cs",
+              "RelativeDocumentMoniker": "UsapV2.Domain\\DTO\\QueuingDto.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Domain\\DTO\\QueuingDto.cs",
+              "RelativeToolTip": "UsapV2.Domain\\DTO\\QueuingDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T11:35:36.891Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\DependencyInjection.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\DependencyInjection.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\DependencyInjection.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwBcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:50:28.31Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Properties\\launchSettings.json",
+              "RelativeToolTip": "UsapV2.Client\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T05:55:28.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Respository.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAowCQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T07:50:43.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "..\\SSR\\SSR\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Properties\\launchSettings.json",
+              "RelativeToolTip": "..\\SSR\\SSR\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T06:50:17.581Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "SSR.csproj",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\SSR.csproj",
+              "RelativeDocumentMoniker": "..\\SSR\\SSR\\SSR.csproj",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\SSR.csproj",
+              "RelativeToolTip": "..\\SSR\\SSR\\SSR.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-30T06:19:04.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "UsapV2.Client\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\appsettings.Development.json",
+              "RelativeToolTip": "UsapV2.Client\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T06:58:29.65Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "package.json",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\package.json",
+              "RelativeDocumentMoniker": "UsapV2.Client\\package.json",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\package.json",
+              "RelativeToolTip": "UsapV2.Client\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-30T05:41:49.814Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "UsapV2.Api.csproj",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\UsapV2.Api.csproj",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Api\\UsapV2.Api.csproj",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Api\\UsapV2.Api.csproj",
+              "RelativeToolTip": "..\\Usap\\Usap.Api\\UsapV2.Api.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-30T06:25:35.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "..\\SSR\\SSR\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "..\\SSR\\SSR\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T06:45:50.068Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Test.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Components\\Pages\\Test.razor",
+              "RelativeDocumentMoniker": "..\\SSR\\SSR\\Components\\Pages\\Test.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Components\\Pages\\Test.razor",
+              "RelativeToolTip": "..\\SSR\\SSR\\Components\\Pages\\Test.razor",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAgwBcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T06:23:21.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Program.cs",
+              "RelativeDocumentMoniker": "..\\SSR\\SSR\\Program.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\SSR\\SSR\\Program.cs",
+              "RelativeToolTip": "..\\SSR\\SSR\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T06:25:29.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAqwBYAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T05:45:51.984Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "UsapV2.Client\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "UsapV2.Client\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAYAAAAAAAAAAIBpwB0AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-30T05:40:36.733Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "20260130055420_Initial_UsapV2.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Migrations\\20260130055420_Initial_UsapV2.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\Migrations\\20260130055420_Initial_UsapV2.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Migrations\\20260130055420_Initial_UsapV2.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\Migrations\\20260130055420_Initial_UsapV2.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:54:20.697Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T05:50:44.752Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "MainLayout.razor.css",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\MainLayout.razor.css",
+              "RelativeDocumentMoniker": "UsapV2.Client\\Components\\Layout\\MainLayout.razor.css",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\Components\\Layout\\MainLayout.razor.css",
+              "RelativeToolTip": "UsapV2.Client\\Components\\Layout\\MainLayout.razor.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwA0AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-30T05:42:28.972Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "app.css",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\app.css",
+              "RelativeDocumentMoniker": "UsapV2.Client\\wwwroot\\app.css",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\app.css",
+              "RelativeToolTip": "UsapV2.Client\\wwwroot\\app.css",
+              "ViewState": "AgIAABkAAAAAAAAAAAAkwC4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-30T05:41:33.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "site.min.css",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\css\\site.min.css",
+              "RelativeDocumentMoniker": "UsapV2.Client\\wwwroot\\css\\site.min.css",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Client\\wwwroot\\css\\site.min.css",
+              "RelativeToolTip": "UsapV2.Client\\wwwroot\\css\\site.min.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAL8TAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-30T05:40:44.262Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

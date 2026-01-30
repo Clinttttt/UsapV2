@@ -1,0 +1,20 @@
+﻿@inherits LayoutComponentBase
+
+<div class="relative h-screen overflow-hidden">
+
+    @Body
+
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+<div id="reconnect-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px;">
+        <h3>Connection Lost</h3>
+        <p>Attempting to reconnect...</p>
+    </div>
+</div>

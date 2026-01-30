@@ -1,0 +1,469 @@
+﻿@page "/chat"
+@page "/chat/{UserId}"
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+<div class="min-h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Animated Background Elements (same as finds page) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+    </div>
+
+    <!-- Main Chat Container -->
+    <div class="w-full max-w-2xl h-[85vh] max-h-[700px] relative z-10 flex flex-col">
+
+        <!-- Chat Header -->
+        <div class="bg-white/20 backdrop-blur-xl border-2 border-white/30 rounded-t-3xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <div class="flex items-center gap-4">
+                <button @onclick="NavigateBack" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border-2 border-white/40 flex items-center justify-center hover:bg-white/30 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-white/40 to-white/20 backdrop-blur-md border-3 border-white/50 flex items-center justify-center shadow-lg animate-pulse-slow">
+                        <span class="text-2xl">@strangerAvatar</span>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-white text-lg">@StrangerName</h3>
+                        <p class="text-xs text-white/80 flex items-center gap-1">
+                            @if (isTyping)
+                            {
+                                <span class="flex gap-0.5">
+                                    <span class="w-1 h-1 bg-white/80 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                                    <span class="w-1 h-1 bg-white/80 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                                    <span class="w-1 h-1 bg-white/80 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                                </span>
+                                <span class="ml-1">typing...</span>
+                            }
+                            else
+                            {
+                                <span class="flex items-center gap-1">
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                    <span>Online</span>
+                                </span>
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options Menu -->
+            <div class="dropdown dropdown-end ">
+                <label tabindex="0" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border-2 border-white/40 flex items-center justify-center hover:bg-white/30 transition-all cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                    </svg>
+                </label>
+                <ul tabindex="0" class="dropdown-content z-[9999]  menu p-2 shadow-2xl bg-white/95 backdrop-blur-xl rounded-2xl w-52 mt-3 border-2 border-white/50">
+                    <li>
+                        <a @onclick="() => ReportUser()" class="text-gray-700 hover:bg-pink-50 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            Report User
+                        </a>
+                    </li>
+                    <li>
+                        <a @onclick="() => EndChat()" class="text-red-600 hover:bg-red-50 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            End Chat
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-4 bg-white/95 backdrop-blur-xl border-x-2 border-white/30 custom-scrollbar" @ref="messageContainer">
+            @if (messages.Count == 0)
+            {
+                <div class="flex flex-col items-center justify-center h-full">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pink-400/20 to-purple-500/20 backdrop-blur-md border-3 border-white/40 flex items-center justify-center mb-6 animate-pulse-slow">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>
+                    <p class="text-center text-gray-500 font-medium mb-2">Connected with a stranger!</p>
+                    <p class="text-center text-gray-400 text-sm px-4">Say hi to your new kausap 👋</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var message in messages)
+                {
+                    @if (message.IsCurrentUser)
+                    {
+                        <!-- Current User Message (Right) -->
+                        <div class="flex justify-end items-end gap-2 animate-slide-in-right">
+                            <div class="max-w-[75%]">
+                                <div class="bg-gradient-to-br from-pink-500 to-purple-600 text-white rounded-3xl rounded-br-md px-5 py-3 shadow-xl">
+                                    <p class="break-words leading-relaxed">@message.Content</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1.5 text-right px-2">@message.Timestamp.ToString("hh:mm tt")</p>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Other User Message (Left) -->
+                        <div class="flex justify-start items-end gap-2 animate-slide-in-left">
+                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-lg">
+                                <span class="text-xl">@strangerAvatar</span>
+                            </div>
+                            <div class="max-w-[75%]">
+                                <div class="bg-white border-2 border-gray-100 text-gray-800 rounded-3xl rounded-bl-md px-5 py-3 shadow-lg">
+                                    <p class="break-words leading-relaxed">@message.Content</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1.5 px-2">@message.Timestamp.ToString("hh:mm tt")</p>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+
+            @if (isTyping)
+            {
+                <div class="flex justify-start items-end gap-2 animate-fade-in">
+                    <div class="w-10 h-10 flex-shrink-0 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-lg">
+                        <span class="text-xl">@strangerAvatar</span>
+                    </div>
+                    <div class="bg-white border-2 border-gray-100 rounded-3xl rounded-bl-md px-6 py-4 shadow-lg">
+                        <div class="flex gap-1.5">
+                            <span class="w-2.5 h-2.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                            <span class="w-2.5 h-2.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                            <span class="w-2.5 h-2.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Message Input Area -->
+        <div class="bg-white/20 backdrop-blur-xl border-2 border-white/30 rounded-b-3xl px-6 py-4 shadow-2xl">
+            <div class="flex items-center gap-3">
+                <button class="w-11 h-11 rounded-full bg-white/30 backdrop-blur-md border-2 border-white/40 flex items-center justify-center hover:bg-white/40 transition-all flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </button>
+
+                <input type="text"
+                       @bind="newMessage"
+                       @bind:event="oninput"
+                       @onkeypress="HandleKeyPress"
+                       placeholder="Type a message..."
+                       class="flex-1 bg-white/90 backdrop-blur-md border-2 border-white/50 rounded-full px-6 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50 focus:bg-white transition-all" />
+
+                <button @onclick="SendMessage"
+                        disabled="@(string.IsNullOrWhiteSpace(newMessage))"
+                        class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-xl hover:shadow-2xl hover:scale-105 transition-all disabled:opacity-40 disabled:hover:scale-100 flex-shrink-0 border-2 border-white/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Warning Text -->
+            <div class="text-center mt-3">
+                <p class="text-xs text-white/90 font-medium">Be respectful. Be kind ❤️</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+    * {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Animated Bubbles (same as finds page) */
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        animation: float 20s infinite ease-in-out;
+    }
+
+    .bubble-1 {
+        width: 300px;
+        height: 300px;
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .bubble-2 {
+        width: 200px;
+        height: 200px;
+        top: 50%;
+        right: -50px;
+        animation-delay: 7s;
+    }
+
+    .bubble-3 {
+        width: 250px;
+        height: 250px;
+        bottom: -80px;
+        left: 20%;
+        animation-delay: 14s;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        33% {
+            transform: translateY(-30px) rotate(120deg);
+        }
+
+        66% {
+            transform: translateY(30px) rotate(240deg);
+        }
+    }
+
+    /* Message Animations */
+    .animate-slide-in-right {
+        animation: slideInRight 0.4s ease-out;
+    }
+
+    .animate-slide-in-left {
+        animation: slideInLeft 0.4s ease-out;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Pulse Slow Animation */
+    .animate-pulse-slow {
+        animation: pulseSlow 3s ease-in-out infinite;
+    }
+
+    @@keyframes pulseSlow {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+    }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #ec4899, #a855f7);
+        border-radius: 10px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #db2777, #9333ea);
+            background-clip: padding-box;
+        }
+
+    /* Smooth scrolling */
+    .custom-scrollbar {
+        scroll-behavior: smooth;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public string? UserId { get; set; }
+
+    private ElementReference messageContainer;
+    private List<ChatMessage> messages = new();
+    private string newMessage = string.Empty;
+    private bool isTyping = false;
+    private string StrangerName = "Anonymous User";
+    private string strangerAvatar = "👤";
+    private readonly string[] avatars = new[] { "👨", "👩", "🧑", "👱", "👴", "👵", "🧔", "👨‍💼", "👩‍💼" };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Set random stranger avatar
+        var random = new Random();
+        strangerAvatar = avatars[random.Next(avatars.Length)];
+
+        // Simulate getting matched with someone
+        StrangerName = UserId != null ? $"Stranger {UserId.Substring(0, 8)}" : "Anonymous User";
+
+        // Add a welcome message after a short delay
+        await Task.Delay(1000);
+        messages.Add(new ChatMessage
+        {
+            Content = "Hi! 👋",
+            IsCurrentUser = false,
+            Timestamp = DateTime.Now
+        });
+        StateHasChanged();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (messages.Any())
+        {
+            await ScrollToBottom();
+        }
+    }
+
+    private async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(newMessage))
+            return;
+
+        messages.Add(new ChatMessage
+        {
+            Content = newMessage.Trim(),
+            IsCurrentUser = true,
+            Timestamp = DateTime.Now
+        });
+
+        newMessage = string.Empty;
+        StateHasChanged();
+
+        await ScrollToBottom();
+
+        // Simulate other user typing and responding
+        await SimulateTypingAndResponse();
+    }
+
+    private async Task HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !string.IsNullOrWhiteSpace(newMessage))
+        {
+            await SendMessage();
+        }
+    }
+
+    private async Task SimulateTypingAndResponse()
+    {
+        await Task.Delay(1000);
+        isTyping = true;
+        StateHasChanged();
+
+        await Task.Delay(2000);
+
+        var responses = new[]
+        {
+            "That's interesting! Tell me more 😊",
+            "I see what you mean!",
+            "Haha, that's funny! 😄",
+            "Really? That's cool!",
+            "Nice! How about you?",
+            "I totally agree with that!",
+            "What do you think about it?",
+            "That's awesome! ✨",
+            "Wow, I didn't know that! 🤔",
+            "Tell me more about that!"
+        };
+
+        var random = new Random();
+        var response = responses[random.Next(responses.Length)];
+
+        messages.Add(new ChatMessage
+        {
+            Content = response,
+            IsCurrentUser = false,
+            Timestamp = DateTime.Now
+        });
+
+        isTyping = false;
+        StateHasChanged();
+
+        await ScrollToBottom();
+    }
+
+    private async Task ScrollToBottom()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("scrollToBottom", messageContainer);
+        }
+        catch
+        {
+            // Handle any JS interop errors gracefully
+        }
+    }
+
+    private void NavigateBack()
+    {
+        NavigationManager.NavigateTo("/finds");
+    }
+
+    private void EndChat()
+    {
+        // Show confirmation modal and end chat
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void ReportUser()
+    {
+        // Show report modal
+    }
+
+    public class ChatMessage
+    {
+        public string Content { get; set; } = string.Empty;
+        public bool IsCurrentUser { get; set; }
+        public DateTime Timestamp { get; set; }
+    }
+}
