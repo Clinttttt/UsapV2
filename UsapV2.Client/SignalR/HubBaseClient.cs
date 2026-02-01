@@ -1,15 +1,18 @@
 ﻿
 using Microsoft.AspNetCore.SignalR.Client;
+using UsapV2.Shared.SignalR;
 
 namespace UsapV2.Client.SignalR
 {
+   
     public abstract class HubBaseClient
     {
+        public ILogger<UserHubClient> _ilogger;
         protected HubConnection? _hubConnection;
         private readonly string ApiUrl = "https://localhost:7219";
 
 
-
+        public HubBaseClient(ILogger<UserHubClient> ilogger) { _ilogger = ilogger; }
 
      
         protected async Task InitializeAsync(string hub_relative_path, string? anonId = null)

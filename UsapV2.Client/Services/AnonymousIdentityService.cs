@@ -1,60 +1,47 @@
-﻿
+﻿using Microsoft.EntityFrameworkCore;
+using Usap.Shared.Data;
+using Usap.Shared.Entity;
 
-namespace UsapV2.Client.Services
+public class AnonymousIdentityService
 {
-    public class AnonymousIdentityService
+    private readonly IHttpContextAccessor _http;
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+    private string? _cachedId;
+
+    public AnonymousIdentityService(IHttpContextAccessor http, IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        private const string CookieName = "anon_id";
-        private readonly IHttpContextAccessor _http;
-        private readonly ILogger<AnonymousIdentityService> _logger;
-      
-        private string? _cachedAnonId; // Cache the ID
+        _http = http;
+        _dbFactory = dbFactory;
+    }
 
-        public AnonymousIdentityService(IHttpContextAccessor http, ILogger<AnonymousIdentityService> logger)
+    public async Task<string?> GetOrCreate(CancellationToken cancellationToken = default!)
+    {
+        if (_cachedId != null) return _cachedId;
+
+        var context = _http.HttpContext;
+        if (context == null) return null;
+        if (context.Items.TryGetValue("anon_id", out var cached) && cached is string id)
         {
-            _http = http;
-            _logger = logger;
-       
+            _cachedId = id;
+            return _cachedId;
         }
+        if (!context.Request.Cookies.TryGetValue("anon_id", out var anony_id))
+            return null;
 
-        public async Task<string> GetOrCreate(CancellationToken cancellationToken = default)
+        using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
+        var find_if_exist = await db.users.AsNoTracking().FirstOrDefaultAsync(s => s.anonymous_id == anony_id, cancellationToken);
+        if (find_if_exist == null)
         {
-            // Return cached if available
-            if (!string.IsNullOrEmpty(_cachedAnonId))
-                return _cachedAnonId;
-
-            var context = _http.HttpContext;
-            if (context == null)
-                _logger.LogError("HttpContext not available");
-
-            if (context!.Request.Cookies.TryGetValue(CookieName, out var anon_id))
+            var entity = new AnonymousUser
             {
-                _cachedAnonId = anon_id;
-                Console.WriteLine($"Retrieved existing anon_id from cookie: {anon_id}");
-                return anon_id;
-            }
-
-            anon_id = Guid.NewGuid().ToString();
-    
-
-            context.Response.Cookies.Append(CookieName, anon_id, new CookieOptions
-            {
-                IsEssential = true,
-                SameSite = SameSiteMode.Lax,
-                HttpOnly = true,
-                Secure = true,
-                Expires = DateTimeOffset.UtcNow.AddYears(1) // Make it persistent
-            });
-
-            _cachedAnonId = anon_id;
-            Console.WriteLine($"Created new anon_id and set cookie: {anon_id}");
-
-            return anon_id;
+                anonymous_id = anony_id,
+                avatar_id = Random.Shared.Next(1, 11)
+            };
+            db.users.Add(entity);
+            await db.SaveChangesAsync(cancellationToken);
         }
 
-        public string? GetCurrent()
-        {
-            return _cachedAnonId ?? _http.HttpContext?.Request.Cookies[CookieName];
-        }
+        _cachedId = anony_id;
+        return _cachedId;
     }
 }

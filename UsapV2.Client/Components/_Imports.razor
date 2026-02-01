@@ -8,3 +8,14 @@
 @using Microsoft.JSInterop
 @using UsapV2.Client
 @using UsapV2.Client.Components
+@using UsapV2.Client.Interfaces
+@using UsapV2.Client.Services
+@using UsapV2.Shared.SignalR
+
+
+@inject NavigationManager navigation
+@inject AnonymousIdentityService anonymous
+@inject IUsapApiServices apiServices
+@inject NavigationManager Navigation
+@inject UserHubClient HubClient
+@inject AnonymousIdentityService identity

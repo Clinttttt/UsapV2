@@ -1,0 +1,303 @@
+﻿@page "/list_chat"
+
+@using UsapV2.Client.Services
+@inject NavigationManager navigation
+@rendermode InteractiveServer
+
+<div class="h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex flex-col p-4 relative overflow-hidden">
+
+    <!-- Animated Background Bubbles (same as home) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="w-full max-w-md mx-auto relative z-10 flex flex-col h-full overflow-hidden">
+
+        <!-- Top Nav Bar -->
+        <div class="flex items-center justify-between mb-5 animate-fade-in">
+            <button class="btn btn-ghost btn-sm text-white p-1" onclick="history.back()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <div class="flex flex-col items-center">
+                <h1 class="text-xl font-black text-white tracking-tight logo-text">Chats</h1>
+                <span class="text-white/70 text-xs font-medium">@activeUsers anonymous users online</span>
+            </div>
+            <!-- Search Toggle -->
+            <button class="btn btn-ghost btn-sm text-white p-1" @onclick="ToggleSearch">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Search Bar (collapsible) -->
+        @if (isSearchOpen)
+        {
+            <div class="mb-4 slide-down">
+                <div class="flex items-center bg-white/20 backdrop-blur-md rounded-2xl px-4 py-2.5 border border-white/30">
+                    <svg class="w-4 h-4 text-white/60 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text"
+                           placeholder="Search users..."
+                           class="bg-transparent text-white placeholder-white/50 text-sm font-medium w-full outline-none focus:outline-none"
+                           @bind-value="searchQuery"
+                           @bind-value:event="oninput" />
+                </div>
+            </div>
+        }
+
+        <!-- Filter Pills -->
+        <div class="flex gap-2 mb-4 overflow-x-auto pb-1 animate-fade-in">
+            <button class="@GetFilterClass("all") btn btn-sm rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap transition-all duration-200"
+                   >All</button>
+            <button class="@GetFilterClass("online") btn btn-sm rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap transition-all duration-200"
+                   >🟢 Online</button>
+            <button class="@GetFilterClass("recent") btn btn-sm rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap transition-all duration-200"
+                 >🕐 Recent</button>
+        </div>
+
+        <!-- User List -->
+        <div class="flex-1 min-h-0 overflow-y-auto space-y-3 pb-4">
+            @{
+                var filtered = GetFilteredUsers();
+                int index = 0;
+            }
+            @foreach (var user in filtered)
+            {
+                var idx = index;
+                index++;
+                <div class="user-card slide-up flex items-center gap-3 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 shadow-lg border-2 border-white/40 cursor-pointer hover:shadow-xl active:scale-95 transition-all duration-200"
+                     style="animation-delay: @(idx * 60)ms;"
+                   >
+
+                    <!-- Avatar -->
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-black shadow-md"
+                             style="background: linear-gradient(135deg, @user.GradientStart, @user.GradientEnd);">
+                            @user.Avatar
+                        </div>
+                        <!-- Online Dot -->
+                        @if (user.IsOnline)
+                        {
+                            <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white">
+                                <div class="w-full h-full bg-emerald-500 rounded-full animate-ping"></div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Info -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-gray-800 text-sm truncate">@user.DisplayName</h3>
+                            <span class="text-xs text-gray-400 flex-shrink-0 ml-2">@user.LastActive</span>
+                        </div>
+                        <p class="text-xs text-gray-500 truncate mt-0.5">@user.LastMessage</p>
+                    </div>
+
+                    <!-- Chat Arrow -->
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-sm">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </div>
+            }
+
+            <!-- Empty State -->
+            @if (filtered.Count == 0)
+            {
+                <div class="flex flex-col items-center justify-center py-16 animate-fade-in">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-white font-bold text-base">No users found</p>
+                    <p class="text-white/60 text-sm mt-1 text-center px-4">Try adjusting your filter or search term</p>
+                </div>
+            }
+        </div>
+
+        <!-- Bottom FAB: Start New Chat -->
+        <div class="pt-3 flex-shrink-0">
+            <NavLink href="finds"
+                     class="btn w-full border-none text-white font-black text-base tracking-wide overflow-hidden relative main-btn shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 py-3 rounded-2xl">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                    <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                </svg>
+                Find New Kausap
+            </NavLink>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+    * {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .logo-text {
+        text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        letter-spacing: -0.02em;
+    }
+
+    /* Main Button Gradient (same as home) */
+    .main-btn {
+        background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 3s ease infinite;
+    }
+
+    .main-btn:hover {
+        animation: gradient-shift 1s ease infinite;
+    }
+
+    @@keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Animated Bubbles (same as home) */
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        animation: float 20s infinite ease-in-out;
+    }
+
+    .bubble-1 { width: 300px; height: 300px; top: -100px; left: -100px; animation-delay: 0s; }
+    .bubble-2 { width: 200px; height: 200px; top: 50%; right: -50px; animation-delay: 5s; }
+    .bubble-3 { width: 250px; height: 250px; bottom: -80px; left: 20%; animation-delay: 10s; }
+    .bubble-4 { width: 150px; height: 150px; top: 20%; right: 15%; animation-delay: 15s; }
+
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-30px) rotate(120deg); }
+        66% { transform: translateY(30px) rotate(240deg); }
+    }
+
+    /* Entrance Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    .slide-up {
+        animation: slideUp 0.45s ease-out both;
+    }
+
+    .slide-down {
+        animation: slideDown 0.3s ease-out both;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @@keyframes slideUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* User card hover glow */
+    .user-card:hover {
+        border-color: rgba(249, 115, 22, 0.4);
+        box-shadow: 0 8px 30px rgba(236, 72, 153, 0.15);
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .overflow-y-auto::-webkit-scrollbar { width: 0px; }
+    .overflow-x-auto::-webkit-scrollbar { height: 0px; }
+</style>
+
+@code {
+
+    // --- Mock Data Model ---
+    private class AnonUser
+    {
+        public string Id { get; set; } = "";
+        public string DisplayName { get; set; } = "";
+        public string Avatar { get; set; } = "";          // Emoji used as avatar
+        public string GradientStart { get; set; } = "";   // Avatar bg gradient color 1
+        public string GradientEnd { get; set; } = "";     // Avatar bg gradient color 2
+        public bool IsOnline { get; set; }
+        public string LastMessage { get; set; } = "";
+        public string LastActive { get; set; } = "";
+        public DateTime LastActiveTime { get; set; }      // For sorting "recent"
+    }
+
+    // --- State ---
+    private bool isSearchOpen = false;
+    private string searchQuery = "";
+    private string activeFilter = "all";
+    private int activeUsers = 7;
+
+    // --- Mock Users (replace with real SignalR / API data) ---
+    private readonly List<AnonUser> users = new()
+    {
+        new() { Id = "u1", DisplayName = "Mystery Fox 🦊", Avatar = "🦊", GradientStart = "#f97316", GradientEnd = "#ec4899", IsOnline = true, LastMessage = "Haha same lang 😂", LastActive = "now", LastActiveTime = DateTime.Now },
+        new() { Id = "u2", DisplayName = "Silent Star ⭐", Avatar = "⭐", GradientStart = "#8b5cf6", GradientEnd = "#6366f1", IsOnline = true, LastMessage = "Interesting, tell me more!", LastActive = "now", LastActiveTime = DateTime.Now.AddMinutes(-1) },
+        new() { Id = "u3", DisplayName = "Brave Cat 🐱", Avatar = "🐱", GradientStart = "#ec4899", GradientEnd = "#f43f5e", IsOnline = true, LastMessage = "No way, really?!", LastActive = "2m", LastActiveTime = DateTime.Now.AddMinutes(-2) },
+        new() { Id = "u4", DisplayName = "Shadow Wolf 🐺", Avatar = "🐺", GradientStart = "#06b6d4", GradientEnd = "#3b82f6", IsOnline = false, LastMessage = "Okay sige, let's try", LastActive = "15m", LastActiveTime = DateTime.Now.AddMinutes(-15) },
+        new() { Id = "u5", DisplayName = "Gentle Panda 🐼", Avatar = "🐼", GradientStart = "#10b981", GradientEnd = "#14b8a6", IsOnline = true, LastMessage = "Haha okay okay 😅", LastActive = "30m", LastActiveTime = DateTime.Now.AddMinutes(-30) },
+        new() { Id = "u6", DisplayName = "Wild Hawk 🦅", Avatar = "🦅", GradientStart = "#f59e0b", GradientEnd = "#f97316", IsOnline = false, LastMessage = "Magkita-kita tayo 👋", LastActive = "1h", LastActiveTime = DateTime.Now.AddHours(-1) },
+        new() { Id = "u7", DisplayName = "Chill Bear 🐻", Avatar = "🐻", GradientStart = "#a855f7", GradientEnd = "#ec4899", IsOnline = true, LastMessage = "Salamat sa chat!", LastActive = "2h", LastActiveTime = DateTime.Now.AddHours(-2) },
+        new() { Id = "u8", DisplayName = "Quick Bunny 🐰", Avatar = "🐰", GradientStart = "#f43f5e", GradientEnd = "#f97316", IsOnline = false, LastMessage = "Haha tayo nalang 😂", LastActive = "5h", LastActiveTime = DateTime.Now.AddHours(-5) },
+    };
+
+    // --- Logic ---
+    private void ToggleSearch()
+    {
+        isSearchOpen = !isSearchOpen;
+        if (!isSearchOpen) searchQuery = "";
+    }
+
+    private void SetFilter(string filter)
+    {
+        activeFilter = filter;
+    }
+
+    private string GetFilterClass(string filter)
+    {
+        return activeFilter == filter
+            ? "bg-white text-pink-500 shadow-md"        // active pill
+            : "bg-white/20 text-white border border-white/30 hover:bg-white/30"; // inactive pill
+    }
+
+    private List<AnonUser> GetFilteredUsers()
+    {
+        var result = users.AsEnumerable();
+
+        // Search
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+            result = result.Where(u => u.DisplayName.Contains(searchQuery, StringComparison.OrdinalIgnoreCase));
+
+        // Filter
+        result = activeFilter switch
+        {
+            "online" => result.Where(u => u.IsOnline),
+            "recent" => result.OrderBy(u => u.LastActiveTime).Reverse(),
+            _ => result
+        };
+
+        return result.ToList();
+    }
+}

@@ -1,10 +1,5 @@
 ﻿@page "/"
 
-@using UsapV2.Client.Services
-@inject NavigationManager navigation
-
-@inject AnonymousIdentityService anonymous
-
 <div class="min-h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex items-center justify-center p-4 relative overflow-hidden">
 
     <!-- Animated Background Elements -->
@@ -28,12 +23,12 @@
                 </svg>
             </div>
             <h1 class="text-6xl font-black text-white mb-2 tracking-tight logo-text">Usap</h1>
-            <p class="text-white/90 text-lg font-medium">Connect instantly. Stay anonymous</p>
+            <p class="text-white/90 text-lg font-medium pt-2">Connect instantly. Stay anonymous</p>
         </div>
 
         <!-- Main Card -->
-        <div class="card bg-white/95 backdrop-blur-xl shadow-2xl border-4 border-white/30 slide-up">
-            <div class="card-body p-6">
+        <div class="-mt-5 card bg-white/95 backdrop-blur-xl shadow-2xl border-4 border-white/30 slide-up">
+            <div class="card-body p-5">
 
                 <!-- Status Indicator -->
                 <div class="flex items-center justify-between mb-6 bg-gradient-to-r from-orange-50 to-pink-50 p-4 rounded-2xl border-2 border-orange-200">
@@ -42,9 +37,9 @@
                             <div class="w-4 h-4 bg-emerald-500 rounded-full animate-pulse"></div>
                             <div class="absolute inset-0 w-4 h-4 bg-emerald-500 rounded-full animate-ping"></div>
                         </div>
-                        <span class="font-bold text-gray-800">You're Online</span>
+                        <span class="font-bold text-gray-800 text-sm">You're Online</span>
                     </div>
-                    <span class="badge bg-pink-400 border-1 border-gray-300 badge-lg font-semibold">@activeUsers users active</span>
+                    <span class="badge bg-pink-400 border-1 border-gray-300 badge-lg font-semibold ">@activeUsers  active</span>
                 </div>
 
                 <!-- Main Action Button -->
@@ -76,26 +71,35 @@
                         </svg>
                         How It Works
                     </button>
-                    <button class="btn btn-outline text-orange-400 btn-md border-2 hover:bg-gray-50 secondary-btn font-semibold">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                    <NavLink href="list_chat" class="btn btn-outline text-orange-400 btn-md border-2 hover:bg-gray-50 secondary-btn font-semibold flex items-center gap-2">
+                       
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6l-4 4V5z" />
                         </svg>
-                        Settings
-                    </button>
+                        Chat
+                    </NavLink>
+
                 </div>
 
                 <!-- Info Cards -->
                 <div class="space-y-3">
-                    <div class="flex items-start gap-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border-2 border-blue-200">
-                        <div class="text-3xl">🔒</div>
+                    <div class="flex items-start gap-3 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
+                        <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
                         <div>
                             <h3 class="font-bold text-gray-800 mb-1">100% Anonymous</h3>
-                            <p class="text-sm text-gray-600"> Pure conversation lang.</p>
+                            <p class="text-sm text-gray-600">Pure conversation lang.</p>
                         </div>
                     </div>
-
                     <div class="flex items-start gap-3 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
-                        <div class="text-3xl">⚡</div>
+                        <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
                         <div>
                             <h3 class="font-bold text-gray-800 mb-1">Instant Match</h3>
                             <p class="text-sm text-gray-600">Click and chat agad! No waiting, no approval needed.</p>
@@ -270,16 +274,10 @@
         // NavigationManager.NavigateTo("/chat");
     }
 
-    private bool hasInitialized = false;
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    protected override async Task OnInitializedAsync()
     {
-        if (firstRender && !hasInitialized)
-        {
-            hasInitialized = true;
-            var anonId = await anonymous.GetOrCreate();
-            Console.WriteLine($"Routes.razor - Created/Retrieved anon_id: {anonId}");
-        }
-        await base.OnAfterRenderAsync(firstRender);
+        var anonId =  await anonymous.GetOrCreate();
+        Console.WriteLine($"Routes.razor - anon_id: {anonId}");
     }
 }

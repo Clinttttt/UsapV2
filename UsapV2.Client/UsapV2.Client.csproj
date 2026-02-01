@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\UsapV2.Domain\UsapV2.Domain.csproj" />
+    <ProjectReference Include="..\..\Usap\Usap.Shared\UsapV2.Shared.csproj" />
   </ItemGroup>
 
 </Project>

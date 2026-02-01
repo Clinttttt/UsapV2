@@ -333,6 +333,8 @@
     private bool _isDisposed = false;
     private int renderCount = 0;
 
+    private string? MatchId { get; set; }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -341,14 +343,14 @@
 
             try
             {
-                var anon_id = identity.GetOrCreate();
-                myAnonId = anon_id.Result;
+                var anon_id = await identity.GetOrCreate();
+                myAnonId = anon_id;
                 Console.WriteLine("Step 1: Getting anonymous ID...");
 
                 Console.WriteLine($"Step 1 ✓: My Anonymous ID: {myAnonId}");
 
                 Console.WriteLine("Step 2: Initializing hub...");
-                await HubClient.UserInitializeAsync(myAnonId);
+                await HubClient.UserInitializeAsync(myAnonId!);
                 Console.WriteLine("Step 2 ✓: Hub initialized");
 
                 Console.WriteLine("Step 3: Subscribing to events...");
@@ -359,10 +361,11 @@
                     await OnSearchingUsersUpdatedAsync(users);
                 });
 
-                HubClient.Subscribe<string>("MatchFound", (matchId) =>
+                HubClient.Subscribe<string>("MatchFound", async (matchId) =>
                 {
                     Console.WriteLine($"🔔 MatchFound callback triggered: {matchId}");
-                    OnMatched(matchId);
+                    await OnMatched(matchId);
+                    MatchId = matchId;
                     Console.WriteLine("Step 3 ✓: Subscribed to events");
                 });
 
@@ -394,6 +397,7 @@
         }
 
         var filteredUsers = users.Where(u => u.AnonymousId != myAnonId).ToList();
+
         Console.WriteLine($"📊 After filtering: {filteredUsers.Count} users (excluded {myAnonId})");
 
         // Update the data
@@ -409,24 +413,26 @@
             Console.WriteLine($"  → {d.AnonymousId} at ({d.Left}%, {d.Top}%) - Avatar: {d.Avatar}");
         }
 
-        // ⚠️ CRITICAL: Force UI update on the UI thread
+
         await InvokeAsync(StateHasChanged);
 
         Console.WriteLine($"✅ StateHasChanged called");
         Console.WriteLine($"════════════════════════════════════════");
     }
 
-    private void OnMatched(string matchId)
+    private async Task OnMatched(string matchId)
     {
         if (_isDisposed) return;
 
+        MatchId = matchId;
         Console.WriteLine($"════════════════════════════════════════");
-        Console.WriteLine($"✓ Match found! MatchId: {matchId}");
+        Console.WriteLine($"✓✓✓ Match found! MatchId: {matchId}");
         Console.WriteLine($"Navigating to /chat/{matchId}");
         Console.WriteLine($"════════════════════════════════════════");
 
-        InvokeAsync(() =>
+        await InvokeAsync(() =>
         {
+            StateHasChanged();
             Navigation.NavigateTo($"/chat/{matchId}");
         });
     }
@@ -479,7 +485,7 @@
         {
             Console.WriteLine($"✗ Error selecting user: {ex.Message}");
         }
-        Navigation.NavigateTo($"chat/{targetAnonId}");
+    
     }
 
     private async Task CancelSearch()
