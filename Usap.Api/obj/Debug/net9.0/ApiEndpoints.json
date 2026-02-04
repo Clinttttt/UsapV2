@@ -1,0 +1,54 @@
+[
+  {
+    "ContainingType": "UsapV2.Api.Controllers.UsapController",
+    "Method": "CreateChat",
+    "RelativePath": "api/Usap/CreateChat",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "UsapV2.Domain.DTO.MessageRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "UsapV2.Api.Controllers.UsapController",
+    "Method": "Listing",
+    "RelativePath": "api/Usap/GetListingChat",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "match_id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "UsapV2.Domain.DTO.ChatDetailsDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "UsapV2.Api.Controllers.UsapController",
+    "Method": "SetAnonId",
+    "RelativePath": "api/Usap/SetAnonId",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

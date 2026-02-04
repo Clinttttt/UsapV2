@@ -39,11 +39,15 @@ C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Mic
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Mono.TextTemplating.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Newtonsoft.Json.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Npgsql.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.CodeDom.dll
@@ -54,6 +58,7 @@ C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Sys
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Composition.TypedParts.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.IO.Pipelines.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Text.Encodings.Web.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Text.Json.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
@@ -123,6 +128,8 @@ C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\zh-
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Domain.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Shared.dll
+C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Shared.pdb
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Domain.pdb
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\rjimswa.dswa.cache.json
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
@@ -142,10 +149,3 @@ C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\ref
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\UsapV2.Client.pdb
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\UsapV2.Client.genruntimeconfig.cache
 C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\obj\Debug\net8.0\ref\UsapV2.Client.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\Newtonsoft.Json.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Shared.dll
-C:\Users\Clint Villanueva\source\repos\UsapV2\UsapV2.Client\bin\Debug\net8.0\UsapV2.Shared.pdb

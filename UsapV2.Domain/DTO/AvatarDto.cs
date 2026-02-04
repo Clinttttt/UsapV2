@@ -8,7 +8,10 @@ namespace UsapV2.Domain.DTO
 {
     public class AvatarDto
     {
-        public string? name { get; set; } 
+        public string? name { get; set; }
+        public string? avatar { get; set; }
+        public string? gradient_start { get; set; }
+        public string? gradient_end { get; set; }
 
 
     }

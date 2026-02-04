@@ -8,3 +8,11 @@
     </Found>
 </Router>
 
+@code{
+    protected override async Task OnInitializedAsync()
+    {
+        var anonId = await anonymous.GetOrCreate();
+        await anonymous.CreateAvatarAsync();
+        Console.WriteLine($"Routes.razor - anon_id: {anonId}");
+    }
+}

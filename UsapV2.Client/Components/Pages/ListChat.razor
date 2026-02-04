@@ -1,6 +1,7 @@
 ﻿@page "/list_chat"
 
 @using UsapV2.Client.Services
+@using UsapV2.Domain.DTO
 @inject NavigationManager navigation
 @rendermode InteractiveServer
 
@@ -69,7 +70,7 @@
                 var filtered = GetFilteredUsers();
                 int index = 0;
             }
-            @foreach (var user in filtered)
+            @foreach (var user in listing)
             {
                 var idx = index;
                 index++;
@@ -80,25 +81,25 @@
                     <!-- Avatar -->
                     <div class="relative flex-shrink-0">
                         <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-black shadow-md"
-                             style="background: linear-gradient(135deg, @user.GradientStart, @user.GradientEnd);">
-                            @user.Avatar
+                             style="background: linear-gradient(135deg, @user.avatar?.gradient_start, @user.avatar?.gradient_end);">
+                            @user.avatar
                         </div>
                         <!-- Online Dot -->
-                        @if (user.IsOnline)
-                        {
+                        @* @if (user.IsOnline)
+                        {*@
                             <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white">
                                 <div class="w-full h-full bg-emerald-500 rounded-full animate-ping"></div>
                             </div>
-                        }
+                        
                     </div>
 
                     <!-- Info -->
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-gray-800 text-sm truncate">@user.DisplayName</h3>
-                            <span class="text-xs text-gray-400 flex-shrink-0 ml-2">@user.LastActive</span>
+                            <h3 class="font-bold text-gray-800 text-sm truncate">@user.avatar.name</h3>
+                            <span class="text-xs text-gray-400 flex-shrink-0 ml-2">@*@user.LastActive*@</span>
                         </div>
-                        <p class="text-xs text-gray-500 truncate mt-0.5">@user.LastMessage</p>
+                        <p class="text-xs text-gray-500 truncate mt-0.5">@user.last_message</p>
                     </div>
 
                     <!-- Chat Arrow -->
@@ -111,7 +112,7 @@
             }
 
             <!-- Empty State -->
-            @if (filtered.Count == 0)
+            @if (listing.Count == 0)
             {
                 <div class="flex flex-col items-center justify-center py-16 animate-fade-in">
                     <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-4">
@@ -228,7 +229,50 @@
     .overflow-x-auto::-webkit-scrollbar { height: 0px; }
 </style>
 
+
+
 @code {
+    public List<AnonymousDto> listing { get; set; } = new List<AnonymousDto>();
+    protected override async Task OnInitializedAsync()
+    {
+        await GetListingAnonymous();
+        
+    }
+
+    public async Task GetListingAnonymous()
+    {
+        var request = await apiServices.GetListingAnonymous();
+
+        if(request?.Value is not null)
+        {
+            listing = request.Value;
+        }
+     
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // --- Mock Data Model ---
     private class AnonUser

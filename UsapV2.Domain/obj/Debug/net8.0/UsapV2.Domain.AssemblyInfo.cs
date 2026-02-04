@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UsapV2.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9ed49a804c0bc7796d4533e50bda69b9f3d36848")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3000ccfd2cf129e31e2d4847a48917bfdef913c0")]
 [assembly: System.Reflection.AssemblyProductAttribute("UsapV2.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UsapV2.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

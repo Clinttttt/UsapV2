@@ -358,6 +358,7 @@
     private MessageRequestDto chat_request { get; set; } = new MessageRequestDto();
     private string newMessage = string.Empty;
     private string? myAnonId { get; set; }
+
     public async Task ListChat()
     {
         messagess = await apiServices.GetListing(match_id!);

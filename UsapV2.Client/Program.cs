@@ -11,11 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.ClientInjection();
-builder.Services.AddSharedService(builder.Configuration);
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<AnonymousIdentityService>();
-builder.Services.AddScoped<UserHubClient>();
+builder.Services.ClientInjection(builder.Configuration);
+
 
 var app = builder.Build();
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Threading;
 using Usap.Shared.Data;
 using Usap.Shared.Entity;
 
@@ -27,10 +28,21 @@ public class AnonymousIdentityService
         }
         if (!context.Request.Cookies.TryGetValue("anon_id", out var anony_id))
             return null;
+       
+        _cachedId = anony_id;
+        return _cachedId;
+    }
 
+    public async Task CreateAvatarAsync(CancellationToken cancellationToken = default!)
+    {
+        var anony_id = await GetOrCreate();
+        if (anony_id is null) return;
+        Console.WriteLine($"anonyni:{anony_id}");
         using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
-        var find_if_exist = await db.users.AsNoTracking().FirstOrDefaultAsync(s => s.anonymous_id == anony_id, cancellationToken);
-        if (find_if_exist == null)
+
+        var find_if_exist = await db.users.AsNoTracking().AnyAsync(s => s.anonymous_id == anony_id);
+
+        if (!find_if_exist)
         {
             var entity = new AnonymousUser
             {
@@ -40,8 +52,5 @@ public class AnonymousIdentityService
             db.users.Add(entity);
             await db.SaveChangesAsync(cancellationToken);
         }
-
-        _cachedId = anony_id;
-        return _cachedId;
     }
 }

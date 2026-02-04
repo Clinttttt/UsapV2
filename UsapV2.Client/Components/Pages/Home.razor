@@ -261,7 +261,7 @@
     {
         navigation?.NavigateTo("/finds");
         isSearching = true;
-       
+
         StateHasChanged();
 
         // TODO: Connect to SignalR hub and start matching
@@ -275,9 +275,5 @@
     }
 
 
-    protected override async Task OnInitializedAsync()
-    {
-        var anonId =  await anonymous.GetOrCreate();
-        Console.WriteLine($"Routes.razor - anon_id: {anonId}");
-    }
+   
 }
