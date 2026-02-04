@@ -122,7 +122,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 540,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Document",
@@ -181,18 +181,6 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Respository.cs",
-              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
-              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
-              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
-              "RelativeToolTip": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAA1wFAAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-31T03:19:24.258Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
               "Title": "MatchSession.cs",
               "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\UsapV2\\UsapV2.Domain\\Entity\\MatchSession.cs",
@@ -227,6 +215,18 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-02T12:30:40.283Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Respository.cs",
+              "DocumentMoniker": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "RelativeDocumentMoniker": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "ToolTip": "C:\\Users\\Clint Villanueva\\source\\repos\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "RelativeToolTip": "..\\Usap\\Usap.Shared\\Respository\\Respository.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAA1wFAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T03:19:24.258Z"
             },
             {
               "$type": "Document",

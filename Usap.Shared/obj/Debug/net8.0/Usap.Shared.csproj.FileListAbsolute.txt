@@ -1,0 +1,15 @@
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\bin\Debug\net8.0\Usap.Shared.deps.json
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\bin\Debug\net8.0\Usap.Shared.runtimeconfig.json
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\bin\Debug\net8.0\Usap.Shared.dll
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\bin\Debug\net8.0\Usap.Shared.pdb
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.csproj.AssemblyReference.cache
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.AssemblyInfoInputs.cache
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.AssemblyInfo.cs
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.sourcelink.json
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.dll
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\refint\Usap.Shared.dll
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.pdb
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\Usap.Shared.genruntimeconfig.cache
+C:\Users\Clint Villanueva\source\repos\Usap\Usap.Shared\obj\Debug\net8.0\ref\Usap.Shared.dll
