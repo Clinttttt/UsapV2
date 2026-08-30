@@ -1,0 +1,35 @@
+@using Usap.Web.Identity
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="css/site.min.css" />
+    <link rel="stylesheet" href="css/usap.css" />
+    <link rel="stylesheet" href="Usap.Web.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes AnonymousId="@AnonymousId" />
+    <script src="_framework/blazor.web.js"></script>
+    <script src="js/usap.js"></script>
+</body>
+
+</html>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private Guid AnonymousId =>
+        HttpContext?.Items.TryGetValue(AnonymousUserCookie.Name, out var value) == true && value is Guid id
+            ? id
+            : Guid.Empty;
+}

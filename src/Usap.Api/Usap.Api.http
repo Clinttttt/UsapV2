@@ -1,0 +1,27 @@
+@host = https://localhost:7219
+@anonId = 00000000-0000-0000-0000-000000000000
+@matchId = 00000000-0000-0000-0000-000000000000
+
+POST {{host}}/api/anonymous-users/me
+X-Anonymous-Id: {{anonId}}
+
+###
+
+GET {{host}}/api/conversations
+X-Anonymous-Id: {{anonId}}
+
+###
+
+GET {{host}}/api/conversations/{{matchId}}
+X-Anonymous-Id: {{anonId}}
+
+###
+
+POST {{host}}/api/messages
+Content-Type: application/json
+X-Anonymous-Id: {{anonId}}
+
+{
+  "matchId": "{{matchId}}",
+  "content": "Kumusta"
+}

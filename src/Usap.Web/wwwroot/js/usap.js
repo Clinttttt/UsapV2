@@ -1,0 +1,7 @@
+window.usap = {
+    scrollToBottom: (element) => {
+        if (element) {
+            element.scrollTop = element.scrollHeight;
+        }
+    }
+};

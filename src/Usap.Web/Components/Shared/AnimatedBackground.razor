@@ -1,0 +1,14 @@
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    @if (BubbleCount > 3)
+    {
+        <div class="bubble bubble-4"></div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int BubbleCount { get; set; } = 3;
+}

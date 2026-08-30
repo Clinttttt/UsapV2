@@ -1,0 +1,29 @@
+@page "/error"
+
+<PageTitle>Error</PageTitle>
+
+<div class="min-h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex items-center justify-center p-4">
+    <div class="card bg-white/95 backdrop-blur-xl shadow-2xl border-4 border-white/30 max-w-md w-full">
+        <div class="card-body items-center text-center">
+            <h1 class="text-2xl font-black text-gray-800">Something went wrong</h1>
+            <p class="text-sm text-gray-600">An error occurred while processing your request.</p>
+
+            @if (!string.IsNullOrEmpty(RequestId))
+            {
+                <p class="text-xs text-gray-400 break-all">Request id: @RequestId</p>
+            }
+
+            <NavLink href="" class="btn main-btn border-none text-white font-bold mt-4">Back to Usap</NavLink>
+        </div>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

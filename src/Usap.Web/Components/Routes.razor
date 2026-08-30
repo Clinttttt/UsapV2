@@ -1,0 +1,17 @@
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+
+<CascadingValue Value="Identity">
+    <Router AppAssembly="typeof(Program).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+</CascadingValue>
+
+@code {
+    [Parameter]
+    public Guid AnonymousId { get; set; }
+
+    private AnonymousIdentity Identity => new(AnonymousId);
+}

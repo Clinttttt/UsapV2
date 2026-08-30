@@ -1,0 +1,10 @@
+{
+  "name": "usap.web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "watch": "npx @tailwindcss/cli -i wwwroot/css/site.css -o wwwroot/css/site.min.css --watch",
+    "build": "npx @tailwindcss/cli -i wwwroot/css/site.css -o wwwroot/css/site.min.css --minify"
+  }
+}

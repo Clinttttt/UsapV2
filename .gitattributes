@@ -1,1 +1,13 @@
+* text=auto
 * linguist-language=C#
+
+*.cs text diff=csharp
+*.razor text
+*.css text
+*.js text
+*.json text
+*.props text
+*.csproj text
+*.sln text eol=crlf
+
+*.png binary

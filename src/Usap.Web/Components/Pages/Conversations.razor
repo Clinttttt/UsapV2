@@ -1,0 +1,158 @@
+@page "/conversations"
+@inject IUsapApiClient Api
+@inject NavigationManager Navigation
+
+<PageTitle>Chats</PageTitle>
+
+<div class="h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex flex-col p-4 relative overflow-hidden">
+
+    <AnimatedBackground BubbleCount="4" />
+
+    <div class="w-full max-w-md mx-auto relative z-10 flex flex-col h-full overflow-hidden">
+
+        <div class="flex items-center justify-between mb-5 animate-fade-in">
+            <NavLink href="" class="btn btn-ghost btn-sm text-white p-1" aria-label="Back">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                </svg>
+            </NavLink>
+            <h1 class="text-xl font-black text-white tracking-tight logo-text">Chats</h1>
+            <button type="button" class="btn btn-ghost btn-sm text-white p-1" @onclick="ToggleSearch" aria-label="Search chats">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+
+        @if (_isSearchOpen)
+        {
+            <div class="mb-4 slide-down">
+                <div class="flex items-center bg-white/20 backdrop-blur-md rounded-2xl px-4 py-2.5 border border-white/30">
+                    <svg class="w-4 h-4 text-white/60 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text"
+                           placeholder="Search chats..."
+                           aria-label="Search chats"
+                           class="bg-transparent text-white placeholder-white/50 text-sm font-medium w-full outline-none focus:outline-none"
+                           @bind-value="_query"
+                           @bind-value:event="oninput" />
+                </div>
+            </div>
+        }
+
+        <div class="flex-1 min-h-0 overflow-y-auto space-y-3 pb-4 hide-scrollbar">
+            @foreach (var (conversation, index) in Filtered().Select((item, index) => (item, index)))
+            {
+                <button type="button"
+                        class="user-card slide-up w-full text-left flex items-center gap-3 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 shadow-lg border-2 border-white/40 cursor-pointer hover:shadow-xl active:scale-95 transition-all duration-200"
+                        style="animation-delay: @(index * 60)ms;"
+                        @onclick="() => OpenConversation(conversation.MatchId)">
+
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-black shadow-md"
+                             style="background: linear-gradient(135deg, @conversation.Counterpart.GradientStart, @conversation.Counterpart.GradientEnd);">
+                            @conversation.Counterpart.Symbol
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-bold text-gray-800 text-sm truncate">@conversation.Counterpart.Name</h2>
+                            <span class="text-xs text-gray-400 flex-shrink-0 ml-2">@FormatLastActive(conversation.LastMessageAtUtc)</span>
+                        </div>
+                        <p class="text-xs text-gray-500 truncate mt-0.5">@(conversation.LastMessage ?? "No messages yet")</p>
+                    </div>
+
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center shadow-sm">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </button>
+            }
+
+            @if (Filtered().Count == 0)
+            {
+                <div class="flex flex-col items-center justify-center py-16 animate-fade-in">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-white font-bold text-base">No chats yet</p>
+                    <p class="text-white/60 text-sm mt-1 text-center px-4">Find a kausap to start a conversation</p>
+                </div>
+            }
+        </div>
+
+        <div class="pt-3 flex-shrink-0">
+            <NavLink href="find"
+                     class="btn w-full border-none text-white font-black text-base tracking-wide overflow-hidden relative main-btn shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 py-3 rounded-2xl">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                    <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                </svg>
+                Find new kausap
+            </NavLink>
+        </div>
+
+    </div>
+</div>
+
+@code {
+    private IReadOnlyList<ConversationSummaryResponse> _conversations = [];
+    private bool _isSearchOpen;
+    private string _query = string.Empty;
+
+    [CascadingParameter]
+    private AnonymousIdentity Identity { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Identity.Id == Guid.Empty)
+        {
+            return;
+        }
+
+        _conversations = await Api.ListConversationsAsync(Identity.Id);
+    }
+
+    private IReadOnlyList<ConversationSummaryResponse> Filtered() =>
+        string.IsNullOrWhiteSpace(_query)
+            ? _conversations
+            : _conversations
+                .Where(conversation => conversation.Counterpart.Name
+                    .Contains(_query, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+    private void ToggleSearch()
+    {
+        _isSearchOpen = !_isSearchOpen;
+
+        if (!_isSearchOpen)
+        {
+            _query = string.Empty;
+        }
+    }
+
+    private void OpenConversation(Guid matchId) => Navigation.NavigateTo($"/chat/{matchId}");
+
+    private static string FormatLastActive(DateTime? lastMessageAtUtc)
+    {
+        if (lastMessageAtUtc is null)
+        {
+            return string.Empty;
+        }
+
+        var elapsed = DateTime.UtcNow - lastMessageAtUtc.Value;
+
+        return elapsed switch
+        {
+            { TotalMinutes: < 1 } => "now",
+            { TotalHours: < 1 } => $"{(int)elapsed.TotalMinutes}m",
+            { TotalDays: < 1 } => $"{(int)elapsed.TotalHours}h",
+            _ => $"{(int)elapsed.TotalDays}d"
+        };
+    }
+}

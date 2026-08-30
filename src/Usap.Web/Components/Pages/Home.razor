@@ -1,0 +1,89 @@
+@page "/"
+
+<PageTitle>Usap</PageTitle>
+
+<div class="min-h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex items-center justify-center p-4 relative overflow-hidden">
+
+    <AnimatedBackground BubbleCount="4" />
+
+    <div class="w-full max-w-md relative z-10">
+
+        <div class="text-center mb-12 animate-fade-in">
+            <div class="mb-4 pulse-glow">
+                <svg class="w-24 h-24 mx-auto text-white drop-shadow-2xl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="35" cy="40" r="25" fill="currentColor" opacity="0.9" />
+                    <circle cx="65" cy="60" r="25" fill="currentColor" opacity="0.9" />
+                    <path d="M35 55 Q50 65 65 50" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none" />
+                </svg>
+            </div>
+            <h1 class="text-6xl font-black text-white mb-2 tracking-tight logo-text">Usap</h1>
+            <p class="text-white/90 text-lg font-medium pt-2">Connect instantly. Stay anonymous</p>
+        </div>
+
+        <div class="-mt-5 card bg-white/95 backdrop-blur-xl shadow-2xl border-4 border-white/30 slide-up">
+            <div class="card-body p-5">
+
+                <div class="flex items-center justify-between mb-6 bg-gradient-to-r from-orange-50 to-pink-50 p-4 rounded-2xl border-2 border-orange-200">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="w-4 h-4 bg-emerald-500 rounded-full animate-pulse"></div>
+                            <div class="absolute inset-0 w-4 h-4 bg-emerald-500 rounded-full animate-ping"></div>
+                        </div>
+                        <span class="font-bold text-gray-800 text-sm">You're online</span>
+                    </div>
+                </div>
+
+                <NavLink href="find"
+                         class="btn btn-lg w-full border-none text-white font-black text-xl tracking-wide mb-4 overflow-hidden relative group main-btn shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        <svg class="w-7 h-7 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                            <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                        </svg>
+                        <span>Find kausap</span>
+                    </span>
+                </NavLink>
+
+                <div class="mb-6">
+                    <NavLink href="conversations" class="btn btn-outline btn-md w-full text-orange-400 border-2 hover:bg-gray-50 secondary-btn font-semibold flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6l-4 4V5z" />
+                        </svg>
+                        Chats
+                    </NavLink>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
+                        <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800 mb-1">100% anonymous</h2>
+                            <p class="text-sm text-gray-600">Pure conversation lang.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
+                        <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800 mb-1">Instant match</h2>
+                            <p class="text-sm text-gray-600">Click and chat agad. No waiting, no approval needed.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-3 text-white/80 text-sm animate-fade-in-delay">
+            <p>Be respectful. Be kind</p>
+        </div>
+
+    </div>
+</div>

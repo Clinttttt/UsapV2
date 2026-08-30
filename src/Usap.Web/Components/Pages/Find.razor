@@ -1,0 +1,168 @@
+@page "/find"
+@implements IAsyncDisposable
+@inject NavigationManager Navigation
+@inject UsapHubClient Hub
+@inject ILogger<Find> Logger
+
+<PageTitle>Finding kausap</PageTitle>
+
+<div class="min-h-screen bg-gradient-to-br from-orange-400 via-pink-400 to-purple-500 flex items-center justify-center p-4 relative overflow-hidden">
+
+    <AnimatedBackground />
+
+    <div class="w-full max-w-md relative z-10">
+
+        <div class="text-center mb-8 animate-fade-in">
+            <h1 class="text-3xl font-black text-white mb-2">Finding kausap...</h1>
+        </div>
+
+        <div class="relative w-full aspect-square max-w-sm mx-auto mb-8">
+
+            <div class="absolute inset-0 rounded-full border-4 border-white/30 backdrop-blur-sm bg-white/5"></div>
+            <div class="absolute inset-[10%] rounded-full border-4 border-white/20 backdrop-blur-sm bg-white/5"></div>
+            <div class="absolute inset-[20%] rounded-full border-4 border-white/10 backdrop-blur-sm bg-white/5"></div>
+
+            <div class="absolute inset-[35%] rounded-full bg-gradient-to-br from-white/30 to-white/10 backdrop-blur-md border-4 border-white/40 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-white text-5xl mb-2 animate-bounce-slow">👤</div>
+                    <p class="text-white font-bold text-sm">YOU</p>
+                </div>
+            </div>
+
+            <div class="scanner-beam"></div>
+
+            @foreach (var candidate in _candidates)
+            {
+                <button type="button"
+                        class="absolute user-avatar cursor-pointer z-30"
+                        style="top: @candidate.Top.ToString("F2", CultureInfo.InvariantCulture)%; left: @candidate.Left.ToString("F2", CultureInfo.InvariantCulture)%; animation-delay: @candidate.Delay.ToString("F2", CultureInfo.InvariantCulture)s; transform: translate(-50%, -50%);"
+                        @onclick="() => SelectAsync(candidate.AnonymousId)">
+                    <div class="w-14 h-14 rounded-full border-4 border-white shadow-2xl flex items-center justify-center animate-pulse-scale hover:scale-110 transition-transform"
+                         style="background: linear-gradient(135deg, @candidate.Avatar.GradientStart, @candidate.Avatar.GradientEnd);">
+                        <span class="text-2xl">@candidate.Avatar.Symbol</span>
+                    </div>
+                </button>
+            }
+
+            <div class="radar-ping"></div>
+
+        </div>
+
+        <div>
+            <button type="button"
+                    @onclick="CancelAsync"
+                    class="btn btn-lg w-full bg-white/20 backdrop-blur-md border-2 border-white/40 text-white font-bold hover:bg-white/30 transition-all duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Stop searching
+            </button>
+
+            <div class="text-center mt-6 text-white/80 text-sm animate-fade-in-delay">
+                <p>💡 Click on a user to start chatting or wait to be matched...</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@code {
+    private readonly List<Candidate> _candidates = [];
+    private readonly List<IDisposable> _subscriptions = [];
+    private bool _disposed;
+
+    [CascadingParameter]
+    private AnonymousIdentity Identity { get; set; } = default!;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        if (Identity.Id == Guid.Empty)
+        {
+            Logger.LogWarning("Cannot search for a match without an anonymous identity");
+            return;
+        }
+
+        await Hub.ConnectAsync(Identity.Id);
+
+        _subscriptions.Add(Hub.OnWaitingUsers(OnWaitingUsersAsync));
+        _subscriptions.Add(Hub.OnMatch(OnMatchAsync));
+
+        await Hub.JoinQueueAsync();
+    }
+
+    private Task OnWaitingUsersAsync(IReadOnlyList<WaitingUserResponse> waitingUsers)
+    {
+        if (_disposed)
+        {
+            return Task.CompletedTask;
+        }
+
+        var others = waitingUsers
+            .Where(user => user.AnonymousId != Identity.Id)
+            .ToList();
+
+        _candidates.Clear();
+        _candidates.AddRange(others.Select(Candidate.From));
+
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task OnMatchAsync(Guid matchId)
+    {
+        if (_disposed)
+        {
+            return Task.CompletedTask;
+        }
+
+        return InvokeAsync(() => Navigation.NavigateTo($"/chat/{matchId}"));
+    }
+
+    private async Task SelectAsync(Guid targetAnonymousId) =>
+        await Hub.SelectWaitingUserAsync(targetAnonymousId);
+
+    private async Task CancelAsync()
+    {
+        await Hub.LeaveQueueAsync();
+        Navigation.NavigateTo("/");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+
+        foreach (var subscription in _subscriptions)
+        {
+            subscription.Dispose();
+        }
+
+        await Hub.LeaveQueueAsync();
+        await Hub.DisposeAsync();
+    }
+
+    private sealed record Candidate(Guid AnonymousId, AvatarResponse Avatar, double Top, double Left, double Delay)
+    {
+        public static Candidate From(WaitingUserResponse user, int index)
+        {
+            var seed = Math.Abs(user.AnonymousId.GetHashCode());
+            var radians = seed % 360 * Math.PI / 180;
+            var radius = 40 + (seed % 50);
+
+            return new Candidate(
+                user.AnonymousId,
+                user.Avatar,
+                50 + (radius * Math.Sin(radians) / 2),
+                50 + (radius * Math.Cos(radians) / 2),
+                index * 0.2);
+        }
+    }
+}
